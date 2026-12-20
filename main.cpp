@@ -245,7 +245,7 @@ protected:
 		auto maxObj = std::min<int64_t>(Mod::get()->getSettingValue<int64_t>("max-objects"), DENSITY_COUNTS[m_density]);
 		int placed = 0;
 
-		auto arr = parsed.unwrap().asArray().unwrapOr(std::vector<matjson::Value>{});
+		auto arr = parsed.unwrap().asArray().isOk() ? parsed.unwrap().asArray().unwrap() : std::vector<matjson::Value>{};
 		for (auto const& item : arr) {
 			if (placed >= maxObj) break;
 			int id = static_cast<int>(item["id"].asInt().unwrapOr(0));
